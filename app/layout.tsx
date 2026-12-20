@@ -3,7 +3,7 @@ import "@fontsource-variable/montserrat/wght.css";
 import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 import "./site.css";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/company";
+import { CONTACT_EMAIL, PHONE_SCHEMA, SITE_URL } from "@/lib/company";
 
 export const viewport: Viewport = { themeColor: "#16233a" };
 
@@ -12,7 +12,7 @@ const businessData = {
   "@type": "GeneralContractor",
   name: "RBF Maintenance",
   url: SITE_URL,
-  telephone: "+1-536-666-6991",
+  telephone: PHONE_SCHEMA,
   email: CONTACT_EMAIL,
   areaServed: { "@type": "State", name: "Illinois" },
   description:
