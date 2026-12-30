@@ -3,10 +3,10 @@ import Logo, { LogoMark } from "./Logo";
 import { CONTACT_EMAIL, LEGAL_NAME, PHONE_DISPLAY, PHONE_HREF } from "@/lib/company";
 
 const LINKS = [
+  { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Industries", href: "/#industries" },
-  { label: "Where we work", href: "/#coverage" },
+  { label: "Contact", href: "/#contact" },
   { label: "Careers", href: "/careers" },
   { label: "Request service", href: "/request-service" },
 ];

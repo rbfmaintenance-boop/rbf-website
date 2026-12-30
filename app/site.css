@@ -2961,3 +2961,16 @@ html:not(.js) .x-film-static,
   opacity: 0.3;
   cursor: default;
 }
+
+/* Logo in place of the text wordmark */
+.x-wordmark {
+  display: flex;
+  justify-content: center;
+  padding: 0 20px 72px;
+  line-height: normal;
+}
+
+.x-wordmark svg {
+  width: min(430px, 78vw);
+  height: auto;
+}

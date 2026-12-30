@@ -45,6 +45,7 @@ SEGS.forEach((s, i) => {
 });
 const TOTAL_UNITS = units;
 const TOTAL_FRAMES = firstFrame;
+const FRAME_SEG: number[] = SEGS.flatMap((sg, i) => new Array(sg.n).fill(i));
 const segItem = (i: number) => ITEMS.find((it) => it.kind === "seg" && it.seg === i) as SegItem;
 const segU = (i: number, f: number) => segItem(i).start + f * segItem(i).len;
 
@@ -250,17 +251,24 @@ export default function ScrollFilm() {
       ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     };
 
+    // Closest decoded frame, preferring the same clip so a room is never shown under another room's caption
     const nearest = (i: number): CanvasImageSource | null => {
       if (bitmaps.has(i)) return bitmaps.get(i)!;
-      for (let d = 1; d < 14; d++) {
-        if (bitmaps.has(i - d)) return bitmaps.get(i - d)!;
-        if (bitmaps.has(i + d)) return bitmaps.get(i + d)!;
+      const sg = FRAME_SEG[i];
+      let other: ImageBitmap | null = null;
+      for (let d = 1; d < 20; d++) {
+        for (const k of [i - d, i + d]) {
+          const bm = bitmaps.get(k);
+          if (!bm) continue;
+          if (FRAME_SEG[k] === sg) return bm;
+          if (!other) other = bm;
+        }
       }
-      return null;
+      return other;
     };
 
     const ensure = (center: number) => {
-      for (let i = center - 6; i <= center + 12; i++) {
+      for (let i = center - (phone ? 6 : 8); i <= center + (phone ? 8 : 12); i++) {
         if (i < 0 || i >= TOTAL_FRAMES) continue;
         const b = blobs[i];
         if (!b || bitmaps.has(i) || pending.has(i)) continue;
@@ -278,7 +286,7 @@ export default function ScrollFilm() {
           });
       }
       bitmaps.forEach((bm, k) => {
-        if (Math.abs(k - center) > 16 && bm !== lastDrawn) {
+        if (Math.abs(k - center) > (phone ? 12 : 16) && bm !== lastDrawn) {
           bm.close();
           bitmaps.delete(k);
         }
@@ -414,9 +422,12 @@ export default function ScrollFilm() {
 
     let curFrame = 0;
     const requested = new Uint8Array(TOTAL_FRAMES);
-    // Next frame to fetch: just behind the current position, then ahead of it, then the rest
+    // Fetch order: frames right around the scroll position, then a quick spread across every room
+    // (every 6th frame), then everything else. Fast scrolling then always has a nearby frame of the right room.
     const pickNext = () => {
-      for (let i = Math.max(0, curFrame - 4); i < TOTAL_FRAMES; i++) if (!requested[i]) return i;
+      for (let i = Math.max(0, curFrame - 2); i < Math.min(TOTAL_FRAMES, curFrame + 14); i++) if (!requested[i]) return i;
+      for (let i = 0; i < TOTAL_FRAMES; i += 6) if (!requested[i]) return i;
+      for (let i = curFrame; i < TOTAL_FRAMES; i++) if (!requested[i]) return i;
       for (let i = 0; i < TOTAL_FRAMES; i++) if (!requested[i]) return i;
       return -1;
     };
@@ -430,7 +441,7 @@ export default function ScrollFilm() {
             const r = await fetch(urls[i]);
             if (!r.ok) throw new Error(String(r.status));
             blobs[i] = await r.blob();
-            if (Math.abs(i - curFrame) < 14) kick();
+            if (Math.abs(i - curFrame) < 20) kick();
           } catch {
             if (i === 0) useFallback();
           }

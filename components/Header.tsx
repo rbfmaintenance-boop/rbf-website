@@ -8,9 +8,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/company";
 const NAV = [
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
-  { label: "Industries", href: "/#industries" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Service area", href: "/#coverage" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/#contact" },
 ];

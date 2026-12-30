@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "./ContactForm";
+import Logo from "./Logo";
 import ServicesCarousel from "./ServicesCarousel";
 import ProcessTimeline from "./ProcessTimeline";
-import PortfolioMap from "./PortfolioMap";
 import Metrics from "./Metrics";
-import IndustriesAccordion from "./IndustriesAccordion";
 import { PHONE_DISPLAY, PHONE_HREF, CONTACT_EMAIL } from "@/lib/company";
 
 export const photo = (src: string) =>
@@ -15,7 +14,6 @@ const PHOTOS = {
   lift: "/images/team/hero-lift.jpg",
   rooftop: "/images/team/hero-rooftop.jpg",
   entrance: "/images/team/hero-entrance.jpg",
-  industries: "/images/team/industries-entrance.jpg",
   exterior: "/film/stop1.jpg",
   electrical: "/images/team/electrical.jpg",
   plumbing: "/images/team/plumbing.jpg",
@@ -104,35 +102,6 @@ export function Stats() {
   );
 }
 
-export function Industries() {
-  return (
-    <section id="industries" className="x-section">
-      <div className="x-wrap x-industries">
-        <div className="x-industries-intro" data-reveal>
-          <h2 className="x-title">Industries we serve</h2>
-          <p className="x-slogan x-slogan--left">Work planned around your operation</p>
-          <p className="x-body">
-            Property and facility managers count on us to get work done without disrupting tenants, customers or
-            operations.
-          </p>
-          <div className="x-photo x-industries-photo">
-            <Image
-              src={photo(PHOTOS.industries)}
-              alt="RBF technician adjusting a door closer at an office building entrance"
-              fill
-              sizes="(max-width: 900px) 100vw, 460px"
-              style={{ objectPosition: "86% 40%" }}
-            />
-          </div>
-        </div>
-        <div data-reveal>
-          <IndustriesAccordion />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 const STEPS = [
   ["Send the request", "Use the online form, call or email. Photos help us scope and price the job faster."],
   [
@@ -198,24 +167,6 @@ export function Process() {
   );
 }
 
-export function Coverage() {
-  return (
-    <section id="coverage" className="x-section">
-      <div className="x-wrap">
-        <div className="x-center" data-reveal>
-          <h2 className="x-title">Every site, every system</h2>
-          <p className="x-slogan">One call to RBF</p>
-          <p className="x-intro x-pf-intro">
-            Serving the Chicago area, Rockford, Peoria, Springfield and Champaign, with more states coming. Pick a city and a part
-            of the building to see who handles the work.
-          </p>
-        </div>
-        <PortfolioMap />
-      </div>
-    </section>
-  );
-}
-
 export function CtaBand() {
   const bg = `/_next/image?url=${encodeURIComponent(photo(PHOTOS.lift))}&w=1600&q=70`;
   return (
@@ -263,7 +214,7 @@ export function Contact() {
               </div>
               <div>
                 <dt>Service area</dt>
-                <dd>Illinois, with more states coming</dd>
+                <dd>Illinois</dd>
               </div>
             </dl>
           </div>
@@ -273,17 +224,7 @@ export function Contact() {
         </div>
       </div>
       <div className="x-wordmark" aria-hidden="true">
-        <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax meet">
-          <defs>
-            <linearGradient id="x-wm-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#1b2a41" stopOpacity="0.2" />
-              <stop offset="1" stopColor="#1b2a41" stopOpacity="0.03" />
-            </linearGradient>
-          </defs>
-          <text x="600" y="138" textAnchor="middle" textLength="1180" lengthAdjust="spacingAndGlyphs">
-            RBF MAINTENANCE
-          </text>
-        </svg>
+        <Logo tone="light" height={96} />
       </div>
     </section>
   );

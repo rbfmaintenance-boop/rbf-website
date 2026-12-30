@@ -6,9 +6,7 @@ import {
   About,
   Services,
   Stats,
-  Industries,
   Process,
-  Coverage,
   CtaBand,
   Contact,
 } from "@/components/HomeSections";
@@ -22,9 +20,7 @@ export default function Home() {
         <About />
         <Services />
         <Stats />
-        <Industries />
         <Process />
-        <Coverage />
         <CtaBand />
         <Contact />
       </main>
