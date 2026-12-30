@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "./ContactForm";
+import ServicesCarousel from "./ServicesCarousel";
 import ProcessTimeline from "./ProcessTimeline";
 import PortfolioMap from "./PortfolioMap";
 import Metrics from "./Metrics";
@@ -15,6 +16,7 @@ const PHOTOS = {
   rooftop: "/images/team/hero-rooftop.jpg",
   entrance: "/images/team/hero-entrance.jpg",
   industries: "/images/team/industries-entrance.jpg",
+  exterior: "/film/stop1.jpg",
   electrical: "/images/team/electrical.jpg",
   plumbing: "/images/team/plumbing.jpg",
   drywall: "/images/team/drywall.jpg",
@@ -39,8 +41,57 @@ export function About() {
           </p>
         </div>
       </div>
+    </section>
+  );
+}
+
+const SERVICES = [
+  { name: "Electrical", trade: "Electrical", img: PHOTOS.electrical, pos: "55% 35%", text: "Panels, circuits, interior and exterior lighting, and troubleshooting." },
+  { name: "Plumbing", trade: "Plumbing", img: PHOTOS.plumbing, pos: "55% 50%", text: "Leaks, drains, valves, fixtures, water heaters and restroom repairs." },
+  { name: "HVAC", trade: "HVAC", img: PHOTOS.rooftop, pos: "72% 50%", text: "Repairs, preventive maintenance and rooftop or split-system replacement." },
+  { name: "Flooring", trade: "Flooring", img: PHOTOS.flooring, pos: "50% 50%", text: "Tile, LVT, carpet tile and concrete, from repairs to full suites." },
+  { name: "Painting", trade: "Painting", img: PHOTOS.painting, pos: "50% 50%", text: "Suites, corridors, common areas and exteriors, plus touch-ups between tenants." },
+  { name: "Drywall and build-outs", trade: "Drywall and build-outs", img: PHOTOS.drywall, pos: "45% 40%", text: "Patches and water damage repair through framing, ceilings and suite finish-outs." },
+  { name: "Fencing", trade: "Fencing", img: PHOTOS.exterior, pos: "50% 60%", text: "Fence and gate repairs and other fixes around the lot and the outside of the building." },
+  { name: "General repairs", trade: "General repairs", img: PHOTOS.entrance, pos: "50% 40%", text: "Door closers, locks and hardware, storefront glass, ceiling tiles and punch lists." },
+];
+
+export function Services() {
+  return (
+    <section id="services" className="x-section x-dark x-svc-section">
+      <ServicesCarousel
+        items={SERVICES.map((s) => ({
+          ...s,
+          img: photo(s.img),
+          link: `Request ${s.name === "HVAC" ? "HVAC" : s.name.toLowerCase()} service`,
+        }))}
+      />
       <div className="x-wrap">
+        <p className="x-cards-note" data-reveal>
+          Also covered: ceiling tiles, punch lists and tenant turn work.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function Stats() {
+  return (
+    <section className="x-stats" aria-labelledby="stats-title">
+      <Image src="/film/stop2.jpg" alt="" fill sizes="100vw" className="x-stats-bg" />
+      <div className="x-stats-shade" aria-hidden="true" />
+      <div className="x-wrap x-stats-grid">
+        <div data-reveal>
+          <p className="x-slogan x-slogan--left">How we work</p>
+          <h2 id="stats-title" className="x-title">
+            One request. <span className="x-accent">One team.</span>
+          </h2>
+          <p className="x-stats-text">
+            You send the work order. We schedule it, manage it start to finish and send photos when it&apos;s done.
+          </p>
+        </div>
         <Metrics
+          variant="big"
           items={[
             { value: 8, label: "Trades under one request" },
             { value: 6, label: "Industries served" },
@@ -48,91 +99,6 @@ export function About() {
             { value: 100, suffix: "%", label: "Directly managed work" },
           ]}
         />
-      </div>
-    </section>
-  );
-}
-
-const SERVICES = [
-  {
-    name: "Electrical",
-    trade: "Electrical",
-    img: PHOTOS.electrical,
-    pos: "55% 35%",
-    text: "Panels, circuits, interior and exterior lighting, and troubleshooting.",
-  },
-  {
-    name: "Plumbing",
-    trade: "Plumbing",
-    img: PHOTOS.plumbing,
-    pos: "55% 50%",
-    text: "Leaks, drains, valves, fixtures, water heaters and restroom repairs.",
-  },
-  {
-    name: "HVAC",
-    trade: "HVAC",
-    img: PHOTOS.rooftop,
-    pos: "72% 50%",
-    text: "Repairs, preventive maintenance and rooftop or split-system replacement.",
-  },
-  {
-    name: "Flooring",
-    trade: "Flooring",
-    img: PHOTOS.flooring,
-    pos: "50% 50%",
-    text: "Tile, LVT, carpet tile and concrete, from repairs to full suites.",
-  },
-  {
-    name: "Painting",
-    trade: "Painting",
-    img: PHOTOS.painting,
-    pos: "50% 50%",
-    text: "Suites, corridors, common areas and exteriors, plus touch-ups between tenants.",
-  },
-  {
-    name: "Drywall and build-outs",
-    trade: "Drywall and build-outs",
-    img: PHOTOS.drywall,
-    pos: "45% 40%",
-    text: "Patches and water damage repair through framing, ceilings and suite finish-outs.",
-  },
-];
-
-export function Services() {
-  return (
-    <section id="services" className="x-section x-dark">
-      <div className="x-wrap">
-        <div className="x-center" data-reveal>
-          <h2 className="x-title">Our services</h2>
-          <p className="x-slogan">Every trade your property needs</p>
-        </div>
-        <div className="x-cards" data-reveal-stagger>
-          {SERVICES.map((s) => (
-            <article key={s.name} className="x-card">
-              <Image
-                src={photo(s.img)}
-                alt=""
-                fill
-                sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
-                style={{ objectPosition: s.pos }}
-              />
-              <div className="x-card-body">
-                <h3>{s.name}</h3>
-                <div className="x-card-more">
-                  <div>
-                    <p>{s.text}</p>
-                    <Link href={`/request-service?trade=${encodeURIComponent(s.trade)}`}>
-                      Request {s.name === "HVAC" ? "HVAC" : s.name.toLowerCase()} service
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="x-cards-note" data-reveal>
-          Also covered: fencing, doors and hardware, ceiling tiles, punch lists and tenant turn work.
-        </p>
       </div>
     </section>
   );
@@ -305,6 +271,19 @@ export function Contact() {
             <ContactForm />
           </div>
         </div>
+      </div>
+      <div className="x-wordmark" aria-hidden="true">
+        <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <linearGradient id="x-wm-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#1b2a41" stopOpacity="0.14" />
+              <stop offset="1" stopColor="#1b2a41" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
+          <text x="600" y="138" textAnchor="middle" textLength="1180" lengthAdjust="spacingAndGlyphs">
+            RBF MAINTENANCE
+          </text>
+        </svg>
       </div>
     </section>
   );

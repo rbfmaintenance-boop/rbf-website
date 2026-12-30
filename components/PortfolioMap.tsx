@@ -7,9 +7,6 @@ import { IL_CITIES, IL_NEIGHBORS, IL_PATH } from "@/lib/maps-il";
 // Map canvas is wider than the state so the coordinator and vendors fit to the east
 const MW = 660;
 const MH = 720;
-// Building drawing canvas
-const DW = 640;
-const DH = 280;
 
 type System = {
   area: string;
@@ -18,17 +15,15 @@ type System = {
   vendor: string;
   count: number;
   form: string;
-  x: number;
-  y: number;
 };
 
 const SYSTEMS: System[] = [
-  { area: "Roof", trade: "HVAC", scope: "Rooftop unit repairs and replacement, preventive maintenance, thermostats and controls.", vendor: "HVAC company", count: 1, form: "HVAC", x: 115, y: 42 },
-  { area: "Office suites", trade: "Flooring, painting and drywall", scope: "Tenant turns, suite refreshes, flooring, paint, ceiling tiles and wall repairs.", vendor: "Flooring, paint and drywall crews", count: 3, form: "Multiple trades", x: 235, y: 100 },
-  { area: "Restrooms", trade: "Plumbing", scope: "Leaks, clogs and drain lines, fixtures, valves and water heaters.", vendor: "Plumber", count: 1, form: "Plumbing", x: 72, y: 222 },
-  { area: "Electrical room", trade: "Electrical", scope: "Panels and breakers, new circuits and dedicated lines, troubleshooting.", vendor: "Electrician", count: 1, form: "Electrical", x: 152, y: 191 },
-  { area: "Storefront", trade: "General repairs", scope: "Door closers, locks and hardware, glass doors and storefront frames.", vendor: "Handyman", count: 1, form: "General repairs", x: 355, y: 200 },
-  { area: "Exterior and parking", trade: "Lighting and fencing", scope: "Wall packs and parking lot lights, fence and gate repairs.", vendor: "Electrician and fence company", count: 2, form: "Multiple trades", x: 540, y: 168 },
+  { area: "Roof", trade: "HVAC", scope: "Rooftop unit repairs and replacement, preventive maintenance, thermostats and controls.", vendor: "HVAC company", count: 1, form: "HVAC" },
+  { area: "Office suites", trade: "Flooring, painting and drywall", scope: "Tenant turns, suite refreshes, flooring, paint, ceiling tiles and wall repairs.", vendor: "Flooring, paint and drywall crews", count: 3, form: "Multiple trades" },
+  { area: "Restrooms", trade: "Plumbing", scope: "Leaks, clogs and drain lines, fixtures, valves and water heaters.", vendor: "Plumber", count: 1, form: "Plumbing" },
+  { area: "Electrical room", trade: "Electrical", scope: "Panels and breakers, new circuits and dedicated lines, troubleshooting.", vendor: "Electrician", count: 1, form: "Electrical" },
+  { area: "Storefront", trade: "General repairs", scope: "Door closers, locks and hardware, glass doors and storefront frames.", vendor: "Handyman", count: 1, form: "General repairs" },
+  { area: "Exterior and parking", trade: "Lighting and fencing", scope: "Wall packs and parking lot lights, fence and gate repairs.", vendor: "Electrician and fence company", count: 2, form: "Multiple trades" },
 ];
 
 type Site = { name: string; type: string; sys: number; task: string; side: "start" | "end"; dy: number; dark?: boolean; x: number; y: number };
@@ -71,14 +66,6 @@ function vendorLines(s: Site, i: number) {
   return VENDORS.filter((_, k) => k !== i % 6 && k !== (i + 3) % 6)
     .map((v) => `M${s.x} ${s.y} L${v.x} ${v.y}`)
     .join(" ");
-}
-
-function tagTransform(x: number, y: number) {
-  const px = (x / DW) * 100;
-  const py = (y / DH) * 100;
-  const tx = px > 72 ? "calc(-100% + 12px)" : px < 18 ? "-12px" : "-50%";
-  const ty = py < 30 ? "14px" : "calc(-100% - 14px)";
-  return `translate(${tx}, ${ty})`;
 }
 
 export default function PortfolioMap() {
@@ -185,72 +172,13 @@ export default function PortfolioMap() {
             </div>
           </dl>
 
-          <div className="x-pf-drawing">
-            <svg viewBox={`0 0 ${DW} ${DH}`} aria-hidden="true">
-              <g className="x-pf-hatch">
-                {Array.from({ length: 53 }, (_, k) => 8 + k * 12).map((x) => (
-                  <line key={x} x1={x} y1={240} x2={x - 8} y2={250} />
-                ))}
-              </g>
-              <g className="x-pf-ink">
-                <line x1="0" y1="240" x2="640" y2="240" />
-                <rect x="40" y="60" width="380" height="180" className="x-pf-fill" />
-                <rect x="34" y="54" width="392" height="6" className="x-pf-fill2" />
-                <rect x="40" y="146" width="380" height="5" className="x-pf-fill2" />
-                <rect x="80" y="30" width="70" height="24" className="x-pf-fill" />
-                <circle cx="99" cy="42" r="7" />
-                <path d="M118 36h24M118 42h24M118 48h24" />
-                <rect x="200" y="38" width="44" height="16" className="x-pf-fill" />
-                <line x1="208" y1="46" x2="236" y2="46" />
-                <line x1="170" y1="60" x2="170" y2="146" />
-                <line x1="300" y1="60" x2="300" y2="146" />
-                <path d="M70 128h50M74 128v18M116 128v18M200 128h50M204 128v18M246 128v18M330 128h50M334 128v18M376 128v18" />
-                <line x1="120" y1="151" x2="120" y2="240" />
-                <line x1="200" y1="151" x2="200" y2="240" />
-                <rect x="52" y="194" width="10" height="22" className="x-pf-fill" />
-                <path d="M62 214h18q0 12-10 14l-3 12" />
-                <line x1="88" y1="200" x2="110" y2="200" />
-                <path d="M99 200v-6h6" />
-                <rect x="90" y="168" width="18" height="20" />
-                <rect x="140" y="170" width="24" height="42" className="x-pf-fill2" />
-                <path d="M145 178h14M145 184h14M145 190h14M145 196h14M145 202h14" />
-                <rect x="172" y="180" width="12" height="16" className="x-pf-fill" />
-                <line x1="152" y1="170" x2="152" y2="151" />
-                <rect x="300" y="166" width="110" height="74" className="x-pf-glass" />
-                <line x1="337" y1="166" x2="337" y2="240" />
-                <line x1="374" y1="166" x2="374" y2="240" />
-                <line x1="366" y1="200" x2="366" y2="210" />
-                <path d="M226 151v4h16v-4M266 151v4h16v-4" />
-                <rect x="420" y="172" width="6" height="7" className="x-pf-solid" />
-                <line x1="540" y1="240" x2="540" y2="128" />
-                <path d="M540 128h22" />
-                <rect x="556" y="128" width="14" height="5" className="x-pf-solid" />
-                <path d="M590 240v-36M604 240v-36M618 240v-36M632 240v-36M584 212h56M584 228h56" />
-              </g>
-              <g className="x-pf-hidden-lines">
-                <rect x="56" y="64" width="348" height="8" />
-                <line x1="152" y1="158" x2="296" y2="158" />
-                <line x1="104" y1="200" x2="104" y2="240" />
-              </g>
-            </svg>
+          <div className="x-pf-areas" role="group" aria-label="Part of the building">
             {SYSTEMS.map((x, i) => (
-              <button
-                key={x.area}
-                type="button"
-                className={`x-pf-spot${i === sys ? " is-active" : ""}`}
-                style={{ left: pct(x.x, DW), top: pct(x.y, DH) }}
-                aria-label={`${x.area}, ${x.trade}`}
-                aria-pressed={i === sys}
-                onClick={() => setSys(i)}
-              >
-                <span />
+              <button key={x.area} type="button" aria-pressed={i === sys} onClick={() => setSys(i)}>
+                {x.area}
               </button>
             ))}
-            <span className="x-pf-spot-tag" style={{ left: pct(cs.x, DW), top: pct(cs.y, DH), transform: tagTransform(cs.x, cs.y) }} aria-hidden="true">
-              {cs.area}
-            </span>
           </div>
-          <p className="x-pf-hint">Select a point on the building.</p>
 
           <div aria-live="polite">
             <div className="x-pf-row">

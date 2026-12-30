@@ -235,6 +235,8 @@ export default function ScrollFilm() {
       ch = Math.round(canvas.clientHeight * dpr);
       canvas.width = cw;
       canvas.height = ch;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       kick();
     };
 
@@ -423,9 +425,12 @@ export default function ScrollFilm() {
       await Promise.all(Array.from({ length: 6 }, worker));
     };
 
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lowData = !!conn && (conn.saveData || /(^|-)2g$|^3g$/.test(conn.effectiveType || ""));
     const start = () => {
       size();
-      load();
+      if (lowData) useFallback();
+      else load();
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });

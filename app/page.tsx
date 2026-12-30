@@ -5,6 +5,7 @@ import ScrollFilm from "@/components/ScrollFilm";
 import {
   About,
   Services,
+  Stats,
   Industries,
   Process,
   Coverage,
@@ -20,6 +21,7 @@ export default function Home() {
         <ScrollFilm />
         <About />
         <Services />
+        <Stats />
         <Industries />
         <Process />
         <Coverage />

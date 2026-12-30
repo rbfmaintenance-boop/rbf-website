@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type Item = { value: number; suffix?: string; label: string };
 
 // Metric boxes that count up once when they scroll into view. The page HTML holds the final numbers.
-export default function Metrics({ items }: { items: Item[] }) {
+export default function Metrics({ items, variant }: { items: Item[]; variant?: "big" }) {
   const ref = useRef<HTMLDListElement>(null);
   const [values, setValues] = useState(items.map((i) => i.value));
 
@@ -38,7 +38,7 @@ export default function Metrics({ items }: { items: Item[] }) {
   }, [items]);
 
   return (
-    <dl ref={ref} className="x-metrics">
+    <dl ref={ref} className={`x-metrics${variant ? ` x-metrics--${variant}` : ""}`}>
       {items.map((item, i) => (
         <div key={item.label} className="x-metric">
           <dt className="sr-only">{item.label}</dt>
