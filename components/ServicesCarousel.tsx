@@ -97,14 +97,24 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
     window.scrollTo({ top, behavior: "smooth" });
   };
 
+  // Index of the card facing front, read from the scroll position
+  const here = () => {
+    const root = rootRef.current;
+    if (!root) return active;
+    const range = root.offsetHeight - window.innerHeight;
+    const p = range > 0 ? Math.min(1, Math.max(0, -root.getBoundingClientRect().top / range)) : 0;
+    return Math.round(p * (n - 1));
+  };
+  const step = (d: number) => go(here() + d);
+
   const onKey = (e: React.KeyboardEvent) => {
     if (!on) return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      go(active + 1);
+      step(1);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      go(active - 1);
+      step(-1);
     }
   };
 
@@ -167,10 +177,10 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
               <span ref={barRef} />
             </span>
             <span className="x-svc-arrows">
-              <button type="button" aria-label="Previous service" onClick={() => go(active - 1)} disabled={active === 0}>
+              <button type="button" aria-label="Previous service" onClick={() => step(-1)} disabled={active === 0}>
                 &#8249;
               </button>
-              <button type="button" aria-label="Next service" onClick={() => go(active + 1)} disabled={active === n - 1}>
+              <button type="button" aria-label="Next service" onClick={() => step(1)} disabled={active === n - 1}>
                 &#8250;
               </button>
             </span>
