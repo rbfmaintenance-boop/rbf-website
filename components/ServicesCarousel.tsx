@@ -66,7 +66,7 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
         el.style.setProperty("--side", String(Math.min(1, a)));
       });
       if (barRef.current) barRef.current.style.transform = `scaleX(${(now + 1) / n})`;
-      const idx = Math.round(now);
+      const idx = Math.round(target);
       if (idx !== last) {
         last = idx;
         setActive(idx);
