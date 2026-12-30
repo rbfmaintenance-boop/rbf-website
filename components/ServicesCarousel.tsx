@@ -4,7 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export type Service = { name: string; trade: string; img: string; pos: string; text: string; link: string };
+export type Service = {
+  name: string;
+  trade: string;
+  img: string;
+  pos: string;
+  text: string;
+  link: string;
+};
 
 /*
  * Services as a 3D carousel that turns as you scroll (desktop, motion allowed).
@@ -19,7 +26,9 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
   const n = items.length;
 
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 761px) and (min-height: 560px)");
+    const wide = window.matchMedia(
+      "(min-width: 761px) and (min-height: 560px)",
+    );
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const check = () => setOn(wide.matches && !calm.matches);
     check();
@@ -57,7 +66,8 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
         if (!el) return;
         const o = i - now;
         const a = Math.abs(o);
-        const x = Math.sign(o) * (Math.min(a, 1) * 74 + Math.max(0, a - 1) * 36);
+        const x =
+          Math.sign(o) * (Math.min(a, 1) * 74 + Math.max(0, a - 1) * 36);
         const ry = -Math.max(-1, Math.min(1, o)) * 52;
         const z = -Math.min(a, 3) * 150;
         el.style.transform = `translate(-50%, -50%) translateX(${x}%) translateZ(${z}px) rotateY(${ry}deg)`;
@@ -65,7 +75,8 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
         el.style.zIndex = String(100 - Math.round(a * 10));
         el.style.setProperty("--side", String(Math.min(1, a)));
       });
-      if (barRef.current) barRef.current.style.transform = `scaleX(${(now + 1) / n})`;
+      if (barRef.current)
+        barRef.current.style.transform = `scaleX(${(now + 1) / n})`;
       const idx = Math.round(target);
       if (idx !== last) {
         last = idx;
@@ -93,7 +104,8 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
     if (!root) return;
     const k = Math.max(0, Math.min(n - 1, i));
     const range = root.offsetHeight - window.innerHeight;
-    const top = root.getBoundingClientRect().top + window.scrollY + (range * k) / (n - 1);
+    const top =
+      root.getBoundingClientRect().top + window.scrollY + (range * k) / (n - 1);
     window.scrollTo({ top, behavior: "smooth" });
   };
 
@@ -102,7 +114,10 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
     const root = rootRef.current;
     if (!root) return active;
     const range = root.offsetHeight - window.innerHeight;
-    const p = range > 0 ? Math.min(1, Math.max(0, -root.getBoundingClientRect().top / range)) : 0;
+    const p =
+      range > 0
+        ? Math.min(1, Math.max(0, -root.getBoundingClientRect().top / range))
+        : 0;
     return Math.round(p * (n - 1));
   };
   const step = (d: number) => go(here() + d);
@@ -133,56 +148,82 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
           </h2>
         </div>
 
-        <div className="x-svc-track" role="list" aria-label="Services">
-          {items.map((s, i) => (
-            <article
-              key={s.name}
-              role="listitem"
-              ref={(el) => {
-                cardRefs.current[i] = el;
-              }}
-              className={`x-svc-card${on && i === active ? " is-active" : ""}`}
-              onClick={(e) => {
-                if (on && i !== active) {
-                  e.preventDefault();
-                  go(i);
-                }
-              }}
-              onFocus={() => on && i !== active && go(i)}
-            >
-              <div className="x-svc-img">
-                <Image src={s.img} alt="" fill sizes="(max-width: 760px) 80vw, 360px" style={{ objectPosition: s.pos }} />
-              </div>
-              <div className="x-svc-body">
-                <span className="x-svc-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3>{s.name}</h3>
-                <p>{s.text}</p>
-                <Link href={`/request-service?trade=${encodeURIComponent(s.trade)}`} className="x-svc-link">
-                  {s.link}
-                </Link>
-              </div>
-            </article>
-          ))}
+        <div className="x-svc-viewport">
+          {on && (
+            <>
+              <button
+                type="button"
+                className="x-svc-arrow x-svc-arrow--prev"
+                aria-label="Previous service"
+                onClick={() => step(-1)}
+                disabled={active === 0}
+              >
+                &#8249;
+              </button>
+              <button
+                type="button"
+                className="x-svc-arrow x-svc-arrow--next"
+                aria-label="Next service"
+                onClick={() => step(1)}
+                disabled={active === n - 1}
+              >
+                &#8250;
+              </button>
+            </>
+          )}
+          <div className="x-svc-track" role="list" aria-label="Services">
+            {items.map((s, i) => (
+              <article
+                key={s.name}
+                role="listitem"
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+                className={`x-svc-card${on && i === active ? " is-active" : ""}`}
+                onClick={(e) => {
+                  if (on && i !== active) {
+                    e.preventDefault();
+                    go(i);
+                  }
+                }}
+                onFocus={() => on && i !== active && go(i)}
+              >
+                <div className="x-svc-img">
+                  <Image
+                    src={s.img}
+                    alt=""
+                    fill
+                    sizes="(max-width: 760px) 80vw, 360px"
+                    style={{ objectPosition: s.pos }}
+                  />
+                </div>
+                <div className="x-svc-body">
+                  <span className="x-svc-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{s.name}</h3>
+                  <p>{s.text}</p>
+                  <Link
+                    href={`/request-service?trade=${encodeURIComponent(s.trade)}`}
+                    className="x-svc-link"
+                  >
+                    {s.link}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         {on && (
           <div className="x-wrap x-svc-controls">
             <span className="x-svc-count" aria-live="polite">
-              {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+              {String(active + 1).padStart(2, "0")} /{" "}
+              {String(n).padStart(2, "0")}
               <span className="sr-only">: {items[active]?.name}</span>
             </span>
             <span className="x-svc-bar" aria-hidden="true">
               <span ref={barRef} />
-            </span>
-            <span className="x-svc-arrows">
-              <button type="button" aria-label="Previous service" onClick={() => step(-1)} disabled={active === 0}>
-                &#8249;
-              </button>
-              <button type="button" aria-label="Next service" onClick={() => step(1)} disabled={active === n - 1}>
-                &#8250;
-              </button>
             </span>
           </div>
         )}

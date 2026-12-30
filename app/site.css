@@ -2919,3 +2919,45 @@ html:not(.js) .x-film-static,
 .x-stats-line {
   display: block;
 }
+
+/* Carousel arrows sit left and right of the cards */
+.x-svc-viewport {
+  position: relative;
+}
+
+.x-svc-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 200;
+  width: 58px;
+  height: 58px;
+  margin-top: -29px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(14, 23, 41, 0.6);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.x-svc-arrow--prev {
+  left: max(24px, calc(50% - 630px));
+}
+
+.x-svc-arrow--next {
+  right: max(24px, calc(50% - 630px));
+}
+
+.x-svc-arrow:hover:not(:disabled) {
+  background: var(--brass-light);
+  border-color: var(--brass-light);
+  color: var(--ink-950);
+}
+
+.x-svc-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
