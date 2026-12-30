@@ -362,8 +362,10 @@ export default function ScrollFilm() {
         if (im && im.complete) {
           cover(im, im.naturalWidth, im.naturalHeight);
           lastDrawn = im;
+          canvas.classList.add("is-on");
         }
       } else {
+        curFrame = loc.a;
         ensure(loc.a);
         const A = nearest(loc.a) || lastDrawn;
         let drewA = false;
@@ -407,16 +409,25 @@ export default function ScrollFilm() {
       if (!raf) raf = requestAnimationFrame(draw);
     }
 
+    let curFrame = 0;
+    const requested = new Uint8Array(TOTAL_FRAMES);
+    // Next frame to fetch: just behind the current position, then ahead of it, then the rest
+    const pickNext = () => {
+      for (let i = Math.max(0, curFrame - 4); i < TOTAL_FRAMES; i++) if (!requested[i]) return i;
+      for (let i = 0; i < TOTAL_FRAMES; i++) if (!requested[i]) return i;
+      return -1;
+    };
     const load = async () => {
-      let next = 0;
       const worker = async () => {
-        while (alive && next < urls.length) {
-          const i = next++;
+        while (alive) {
+          const i = pickNext();
+          if (i < 0) return;
+          requested[i] = 1;
           try {
             const r = await fetch(urls[i]);
             if (!r.ok) throw new Error(String(r.status));
             blobs[i] = await r.blob();
-            if (Math.abs(i - Math.floor(uNow)) < 14) kick();
+            if (Math.abs(i - curFrame) < 14) kick();
           } catch {
             if (i === 0) useFallback();
           }
@@ -426,14 +437,21 @@ export default function ScrollFilm() {
     };
 
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const lowData = !!conn && (conn.saveData || /(^|-)2g$|^3g$/.test(conn.effectiveType || ""));
+    const lowData = !!conn && (conn.saveData === true || /2g$/.test(conn.effectiveType || ""));
     const start = () => {
       size();
       if (lowData) useFallback();
       else load();
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    let started = false;
+    const begin = () => {
+      if (started) return;
+      started = true;
+      start();
+    };
+    const early = window.setTimeout(begin, 2500);
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
 
     const onScroll = () => kick();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -442,7 +460,8 @@ export default function ScrollFilm() {
       alive = false;
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", size);
-      window.removeEventListener("load", start);
+      window.removeEventListener("load", begin);
+      window.clearTimeout(early);
       if (raf) cancelAnimationFrame(raf);
       bitmaps.forEach((bm) => bm.close());
     };
