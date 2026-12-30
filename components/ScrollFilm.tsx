@@ -273,7 +273,7 @@ export default function ScrollFilm() {
           });
       }
       bitmaps.forEach((bm, k) => {
-        if (Math.abs(k - center) > 16) {
+        if (Math.abs(k - center) > 16 && bm !== lastDrawn) {
           bm.close();
           bitmaps.delete(k);
         }
@@ -364,10 +364,18 @@ export default function ScrollFilm() {
       } else {
         ensure(loc.a);
         const A = nearest(loc.a) || lastDrawn;
+        let drewA = false;
         if (A) {
-          ctx.globalAlpha = 1;
-          cover(A);
-          lastDrawn = A;
+          try {
+            ctx.globalAlpha = 1;
+            cover(A);
+            lastDrawn = A;
+            drewA = true;
+          } catch {
+            lastDrawn = null;
+          }
+        }
+        if (A && drewA) {
           if (loc.wipe) {
             const inc = nearest(loc.wipe.inc);
             ensure(loc.wipe.inc);
