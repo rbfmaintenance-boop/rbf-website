@@ -2618,3 +2618,30 @@ html:not(.js) .x-film-static,
     height: auto;
   }
 }
+
+/* Soft dark backdrop behind film captions so they read over bright frames */
+.x-film-cap,
+.x-film-end {
+  isolation: isolate;
+  text-shadow: 0 1px 12px rgba(16, 26, 46, 0.45);
+}
+
+.x-film-cap::before,
+.x-film-end::before {
+  content: "";
+  position: absolute;
+  inset: -70px -90px;
+  z-index: -2;
+  background: radial-gradient(closest-side, rgba(16, 26, 46, 0.78), rgba(16, 26, 46, 0.5) 55%, rgba(16, 26, 46, 0));
+}
+
+.x-film-intro .x-kicker {
+  text-shadow: 0 1px 10px rgba(16, 26, 46, 0.6);
+}
+
+@media (max-width: 760px) {
+  .x-film-cap::before,
+  .x-film-end::before {
+    display: none;
+  }
+}
