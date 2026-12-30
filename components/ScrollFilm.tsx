@@ -214,8 +214,8 @@ export default function ScrollFilm() {
 
     const phone = window.matchMedia("(max-width: 760px)").matches;
     const urls = frameUrls(phone ? "m" : "d");
-    const srcW = phone ? 576 : 1280;
-    const srcH = 720;
+    const srcW = phone ? 864 : 1920;
+    const srcH = 1080;
     const blobs: (Blob | null)[] = new Array(TOTAL_FRAMES).fill(null);
     const bitmaps = new Map<number, ImageBitmap>();
     const pending = new Set<number>();
@@ -240,7 +240,10 @@ export default function ScrollFilm() {
       kick();
     };
 
-    const cover = (img: CanvasImageSource, w = srcW, h = srcH) => {
+    const cover = (img: CanvasImageSource) => {
+      const any = img as { width?: number; height?: number; naturalWidth?: number; naturalHeight?: number };
+      const w = any.naturalWidth || any.width || srcW;
+      const h = any.naturalHeight || any.height || srcH;
       const s = Math.max(cw / w, ch / h);
       const dw = w * s;
       const dh = h * s;
@@ -360,7 +363,7 @@ export default function ScrollFilm() {
       if (fallback) {
         const im = fallback[Math.max(0, shownStop)];
         if (im && im.complete) {
-          cover(im, im.naturalWidth, im.naturalHeight);
+          cover(im);
           lastDrawn = im;
           canvas.classList.add("is-on");
         }
