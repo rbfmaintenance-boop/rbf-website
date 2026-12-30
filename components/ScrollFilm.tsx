@@ -231,7 +231,7 @@ export default function ScrollFilm() {
     let ch = 0;
 
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
       cw = Math.round(canvas.clientWidth * dpr);
       ch = Math.round(canvas.clientHeight * dpr);
       canvas.width = cw;
@@ -316,7 +316,11 @@ export default function ScrollFilm() {
       uTarget = clamp(p / FILM_SHARE) * TOTAL_UNITS;
       uNow += (uTarget - uNow) * 0.2;
       if (Math.abs(uTarget - uNow) < 0.01) uNow = uTarget;
-      const loc = locate(uNow);
+      let loc = locate(uNow);
+      // Once scrolling stops, show one whole frame. Blending two frames of a moving camera looks blurry when held.
+      if (uNow === uTarget && !loc.wipe && loc.mix > 0) {
+        loc = loc.mix >= 0.5 && bitmaps.has(loc.b) ? { ...loc, a: loc.b, mix: 0 } : { ...loc, mix: 0 };
+      }
 
       // Stops, captions, HUD
       const pEnd = clamp((p - SHRINK_FROM) / (SHRINK_TO - SHRINK_FROM));
