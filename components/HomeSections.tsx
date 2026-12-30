@@ -3,7 +3,6 @@ import Link from "next/link";
 import ContactForm from "./ContactForm";
 import ProcessTimeline from "./ProcessTimeline";
 import PortfolioMap from "./PortfolioMap";
-import HeroSlideshow from "./HeroSlideshow";
 import Metrics from "./Metrics";
 import IndustriesAccordion from "./IndustriesAccordion";
 import { PHONE_DISPLAY, PHONE_HREF, CONTACT_EMAIL } from "@/lib/company";
@@ -22,40 +21,6 @@ const PHOTOS = {
   flooring: "photo-1624574470112-46944be68409",
   painting: "photo-1693985120993-e9b203ce7631",
 };
-
-export function Hero() {
-  return (
-    <section className="x-hero">
-      <HeroSlideshow
-        slides={[
-          { src: photo(PHOTOS.rooftop), position: "72% 28%" },
-          { src: photo(PHOTOS.entrance), position: "68% 8%" },
-          { src: photo(PHOTOS.lift), position: "75% 0%" },
-        ]}
-      />
-      <div className="x-hero-shade" aria-hidden="true" />
-      <div className="x-wrap x-hero-inner">
-        <p className="x-kicker x-in x-in-1">One call. Every trade.</p>
-        <h1 className="x-in x-in-2">
-          <span>Commercial maintenance and repairs</span>
-          <span className="x-accent">across Illinois</span>
-        </h1>
-        <p className="x-hero-lead x-in x-in-3">
-          Electrical, plumbing, HVAC and interior work for property and facility managers. One request, one team,
-          photos at closeout.
-        </p>
-        <div className="x-actions x-actions--center x-in x-in-4">
-          <Link href="/request-service" className="x-btn x-btn--brass">
-            Submit a work order
-          </Link>
-          <a href={PHONE_HREF} className="x-btn x-btn--outline-light">
-            Call {PHONE_DISPLAY}
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function About() {
   return (

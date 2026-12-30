@@ -1,8 +1,8 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import ScrollFilm from "@/components/ScrollFilm";
 import {
-  Hero,
   About,
   Services,
   Industries,
@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <Header overlay />
       <main id="main">
-        <Hero />
+        <ScrollFilm />
         <About />
         <Services />
         <Industries />
