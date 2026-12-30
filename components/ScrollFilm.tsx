@@ -76,7 +76,7 @@ const STOPS = [
     body: "Flooring, paint and drywall for tenant turns and refreshes.",
     trade: "Flooring, painting, drywall",
     count: 5,
-    range: [segU(1, 0.42), segU(1, 1)],
+    range: [segU(1, 0.42), segU(1, 1) + WIPE_UNITS / 2],
     side: "left",
   },
   {
@@ -86,7 +86,7 @@ const STOPS = [
     body: "Drains, supply lines, fixtures and water heaters.",
     trade: "Plumbing",
     count: 6,
-    range: [segU(2, 0.02), segU(2, 0.98)],
+    range: [segU(2, 0) - WIPE_UNITS / 2, segU(2, 1) + WIPE_UNITS / 2],
     side: "right",
   },
   {
@@ -96,7 +96,7 @@ const STOPS = [
     body: "Panels, breakers, new circuits and troubleshooting.",
     trade: "Electrical",
     count: 7,
-    range: [segU(3, 0.02), segU(3, 0.98)],
+    range: [segU(3, 0) - WIPE_UNITS / 2, segU(3, 1) + WIPE_UNITS / 2],
     side: "left",
   },
   {
@@ -106,7 +106,7 @@ const STOPS = [
     body: "Rooftop unit repairs, replacements and preventive maintenance.",
     trade: "HVAC",
     count: 8,
-    range: [segU(4, 0.02), segU(4, 0.5)],
+    range: [segU(4, 0) - WIPE_UNITS / 2, segU(4, 0.5)],
     side: "right",
   },
 ] as const;
@@ -200,6 +200,7 @@ export default function ScrollFilm() {
   const capRefs = useRef<(HTMLDivElement | null)[]>([]);
   const mapRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
+  const skipRef = useRef<HTMLAnchorElement>(null);
   const [stop, setStop] = useState(-1);
   const [ready, setReady] = useState(false);
 
@@ -319,7 +320,8 @@ export default function ScrollFilm() {
           el.style.visibility = fade > 0.01 ? "visible" : "hidden";
         }
       });
-      const shownStop = active >= 0 ? active : reached - 1;
+      const pEnd = clamp((p - SHRINK_FROM) / (SHRINK_TO - SHRINK_FROM));
+      const shownStop = pEnd > 0.3 ? STOPS.length - 1 : active >= 0 ? active : reached - 1;
       if (shownStop !== lastStop) {
         lastStop = shownStop;
         setStop(shownStop);
@@ -334,6 +336,10 @@ export default function ScrollFilm() {
       if (hudRef.current) hudRef.current.style.opacity = String(1 - intro);
       if (barRef.current) barRef.current.style.transform = `scaleX(${clamp(uNow / TOTAL_UNITS)})`;
       if (mapRef.current) mapRef.current.style.setProperty("--draw", String(clamp(p / 0.12)));
+      if (skipRef.current) {
+        skipRef.current.style.opacity = String(1 - clamp(k * 3));
+        skipRef.current.style.visibility = k < 0.33 ? "visible" : "hidden";
+      }
       if (endRef.current) {
         const e = clamp((k - 0.45) / 0.55);
         endRef.current.style.opacity = String(e);
@@ -530,7 +536,7 @@ export default function ScrollFilm() {
           </div>
         </div>
 
-        <a href="#about" className="x-film-skip">
+        <a ref={skipRef} href="#about" className="x-film-skip">
           Skip the tour
         </a>
       </div>

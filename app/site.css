@@ -2529,7 +2529,7 @@ html:not(.js) .x-film-static,
       linear-gradient(180deg, rgba(16, 26, 46, 0.6) 0%, rgba(16, 26, 46, 0) 30%);
   }
   .x-film-panel {
-    top: 54%;
+    top: 60%;
   }
   .x-film-intro {
     justify-content: flex-start;
@@ -2589,7 +2589,7 @@ html:not(.js) .x-film-static,
   }
   .x-film-hud {
     bottom: auto;
-    top: calc(58% - 46px);
+    top: calc(58% - 40px);
     grid-template-columns: 1fr auto;
     padding: 0 22px;
   }
