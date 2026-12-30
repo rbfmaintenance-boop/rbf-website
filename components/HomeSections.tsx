@@ -84,7 +84,7 @@ export function Stats() {
         <div data-reveal>
           <p className="x-slogan x-slogan--left">How we work</p>
           <h2 id="stats-title" className="x-title">
-            One request. <span className="x-accent">One team.</span>
+            <span className="x-stats-line">One request.</span> <span className="x-stats-line x-accent">One team.</span>
           </h2>
           <p className="x-stats-text">
             You send the work order. We schedule it, manage it start to finish and send photos when it&apos;s done.
@@ -276,8 +276,8 @@ export function Contact() {
         <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax meet">
           <defs>
             <linearGradient id="x-wm-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#1b2a41" stopOpacity="0.14" />
-              <stop offset="1" stopColor="#1b2a41" stopOpacity="0.02" />
+              <stop offset="0" stopColor="#1b2a41" stopOpacity="0.2" />
+              <stop offset="1" stopColor="#1b2a41" stopOpacity="0.03" />
             </linearGradient>
           </defs>
           <text x="600" y="138" textAnchor="middle" textLength="1180" lengthAdjust="spacingAndGlyphs">

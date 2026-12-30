@@ -2906,3 +2906,16 @@ html:not(.js) .x-film-static,
     margin-top: 56px;
   }
 }
+
+.x-svc.is-3d .x-svc-head,
+.x-svc.is-3d .x-svc-controls {
+  width: 100%;
+}
+
+.x-svc.is-3d .x-svc-controls {
+  max-width: 760px;
+}
+
+.x-stats-line {
+  display: block;
+}

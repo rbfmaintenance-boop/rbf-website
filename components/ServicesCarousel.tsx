@@ -57,7 +57,7 @@ export default function ServicesCarousel({ items }: { items: Service[] }) {
         if (!el) return;
         const o = i - now;
         const a = Math.abs(o);
-        const x = Math.sign(o) * (Math.min(a, 1) * 66 + Math.max(0, a - 1) * 34);
+        const x = Math.sign(o) * (Math.min(a, 1) * 74 + Math.max(0, a - 1) * 36);
         const ry = -Math.max(-1, Math.min(1, o)) * 52;
         const z = -Math.min(a, 3) * 150;
         el.style.transform = `translate(-50%, -50%) translateX(${x}%) translateZ(${z}px) rotateY(${ry}deg)`;
