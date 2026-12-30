@@ -306,12 +306,14 @@ export default function ScrollFilm() {
       const loc = locate(uNow);
 
       // Stops, captions, HUD
+      const pEnd = clamp((p - SHRINK_FROM) / (SHRINK_TO - SHRINK_FROM));
+      const capGate = 1 - clamp(pEnd * 3);
       let active = -1;
       let reached = 0;
       STOPS.forEach((s, i) => {
         const [a, b] = s.range;
         if (uNow >= a) reached = i + 1;
-        const fade = Math.min(clamp((uNow - a) / 4), clamp((b - uNow) / 4));
+        const fade = Math.min(clamp((uNow - a) / 4), clamp((b - uNow) / 4)) * capGate;
         if (fade > 0.5) active = i;
         const el = capRefs.current[i];
         if (el) {
@@ -320,7 +322,6 @@ export default function ScrollFilm() {
           el.style.visibility = fade > 0.01 ? "visible" : "hidden";
         }
       });
-      const pEnd = clamp((p - SHRINK_FROM) / (SHRINK_TO - SHRINK_FROM));
       const shownStop = pEnd > 0.3 ? STOPS.length - 1 : active >= 0 ? active : reached - 1;
       if (shownStop !== lastStop) {
         lastStop = shownStop;
